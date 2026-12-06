@@ -38,6 +38,8 @@ The output below is from public reference frames (from "The 1090MHz Riddle" by J
 ![Decoded positions](results/position_plot.png)
 ![Command window output](results/output_table.png)
 
+NaN means that field was not present in the sample frames for that aircraft (the four frames come from three different aircraft).
+
 Verified against reference values: callsign KLM1023, altitude 38,000 ft, position 52.2658 N / 3.9389 E, speed 159 kt, heading 182.9 deg, vertical rate -832 ft/min.
 
 ## Current limitations
