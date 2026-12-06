@@ -68,4 +68,4 @@ Verified against reference values: callsign KLM1023, altitude 38,000 ft, positio
 
 ## Author
 
-<Your Name>, B.Tech ECE, JSS Academy of Technical Education, Noida
+<Srishti Tiwari>, B.Tech ECE, JSS Academy of Technical Education, Noida
