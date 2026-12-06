@@ -1,6 +1,6 @@
 %% ADS-B (1090 MHz, Mode-S DF17) Message Decoder
-% Decodes raw Mode-S extended squitter frames captured with an RTL-SDR +
-% dump1090 (use: dump1090 --raw > frames.txt). Pipeline:
+% Decodes raw Mode-S extended squitter frames in dump1090 --raw format
+% (dump1090 produces these from RTL-SDR receiver samples). Pipeline:
 %   hex frame -> CRC-24 check -> DF/ICAO/TC -> callsign, altitude,
 %   CPR position (global decode), ground velocity & vertical rate.
 %

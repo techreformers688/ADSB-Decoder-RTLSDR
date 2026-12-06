@@ -1,12 +1,14 @@
-# ADS-B Signal Decoding Pipeline (RTL-SDR, dump1090, MATLAB)
+# ADS-B Frame Decoder (MATLAB, dump1090 input format)
 
-A MATLAB decoder for 1090 MHz ADS-B (Mode-S DF17) messages. It takes raw frames captured with an RTL-SDR and dump1090, validates them, and extracts aircraft identity, altitude, position and velocity.
+A MATLAB decoder for 1090 MHz ADS-B (Mode-S DF17) messages. It takes raw hex frames in the format produced by dump1090 --raw (dump1090 decodes RTL-SDR receiver samples), validates them, and extracts aircraft identity, altitude, position and velocity.
 
 This project extends the ADS-B work I did during my internship at Bharat Electronics Limited (BEL), Ghaziabad (July-August 2026).
 
 ## Pipeline
 
-RTL-SDR (1090 MHz) -> dump1090 (demodulation, raw hex frames) -> MATLAB decoder
+Intended capture chain: RTL-SDR (1090 MHz) -> dump1090 (demodulation, raw hex frames) -> MATLAB decoder (this repo)
+
+Currently the decoder runs on published reference frames; live capture is on the roadmap.
 
 Decoder stages:
 1. Parse 112-bit hex frames
@@ -48,7 +50,7 @@ Verified against reference values: callsign KLM1023, altitude 38,000 ft, positio
 - Altitude: Q-bit encoding only (Gillham code not handled)
 - Velocity: ground-speed subtypes only (airspeed subtypes not handled)
 - Global CPR only (needs both an even and an odd frame; no local decoding)
-- Demodulation is done by dump1090, not in this repo
+- Demodulation (IQ samples to bits) is not in this repo; the decoder expects dump1090-format hex frames
 
 ## Roadmap
 
